@@ -104,7 +104,7 @@ const /*cloneSubformRow = function (lastRow, totalFormField) {
     },
 
     animalGroupFormStartup = function (f) {
-		console.log("FORM SETUP");
+		console.log("FORM SETUP", f);
         let form = $(f);
         form.find("#id_name").focus();
 
@@ -119,6 +119,17 @@ const /*cloneSubformRow = function (lastRow, totalFormField) {
 			form.find("input[name$='-cohort_type_remarks']"),
 			"OTH"
 		);
+
+		h.setupOtherShowHideRelationship(
+			form.find("select[name$='-species']"),
+			form.find("input[name$='-species_remarks']"),
+			"OTHER"
+		);
+
+		import("shared/components/JsonListWidget.js").then(function(module) {
+			let widget = new module.default.widget_class();
+			widget.initializeWidgetUi("husbandry_data");
+		});
     },
 
     husbandryFormStartup = function (f) {

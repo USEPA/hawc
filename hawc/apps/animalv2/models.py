@@ -9,7 +9,7 @@ from django.forms import ModelForm
 from django.urls import reverse
 
 from ..assessment.models import Assessment, BaseEndpoint, DSSTox
-from ..common.models import clone_name
+from ..common.models import JSONListField, clone_name
 from ..study.models import Study
 from ..vocab.constants import ObservationStatus, VocabularyNamespace
 from ..vocab.models import Guideline, GuidelineProfile, Term
@@ -318,7 +318,38 @@ class AnimalGroup(models.Model):
         help_text="If “other” is selected for Cohort Type, describe the animal group.",
     )
 
+    """ # PAUSING WHILE WORKING ON REMARKS JSONIFICATION DEMO
     # INSERT species/strain/straingroup after checking w/ michelle...
+    species = models.CharField(
+        default="",
+        max_length=5,
+        choices=constants.AnimalGroupSpecies.choices,
+        help_text="Select the species of animal test subject used in a study. If not available from picklist, select 'other' and specify in the “Species Remarks” field.",
+    )
+
+    species_remarks = models.CharField(
+        blank=True,
+        max_length=255,
+        default="",
+        help_text="If 'other' was selected from the “Species” field” specify the animal species.",
+    )
+
+    strain = models.CharField(
+        default="",
+        max_length=6,
+        choices=constants.AnimalGroupStrain.choices,
+        verbose_name="Strain/Breed",
+        help_text="Select the intraspecific description of a group of animals used in a study; generally, a stock of animals that share a uniform morphological or physiological character, or group that is genetically uniform. If the strain/breed is not listed, select “other” and specify in “Strain/Breed Remarks” field.",
+    )
+
+    strain_remarks = models.CharField(
+        blank=True,
+        max_length=255,
+        verbose_name="Strain/Breed Remarks",
+        default="",
+        help_text="If “other” was selected in the “Strain/Breed” field, specify the strain.",
+    )
+    """
 
     source = models.CharField(
         default="",
@@ -357,6 +388,70 @@ class AnimalGroup(models.Model):
         blank=True,
         max_length=2000,
         help_text="Describe the acclimatization period and animal husbandry conditions prior to the initiation of test method.",
+    )
+
+    husbandry_subfields = [
+        {"name": "parameter_name", "label": "Parameter", "type": str, "choices": constants.HusbandryParameterType},
+        {
+            "name": "parameter_value",
+            "label": "Value",
+            "type": object,
+
+            # lets us continue to define correct types, prefill dropdowns, etc.
+            # as we add more complicated/freeform JSON data
+            "conditional_configuration": {
+                "dependent_on": "parameter_name",
+                "if_prereq_equals": {
+                    constants.HusbandryParameterType.NUMPER: {
+                        "type": int,
+                    }, constants.HusbandryParameterType.RANDOM: {
+                        "type": str,
+                        "choices": constants.HusbandryRandomization.choices,
+                    }, constants.HusbandryParameterType.MATCAG: {
+                        "type": str,
+                        "choices": constants.HusbandryCageMaterial.choices,
+                    }, constants.HusbandryParameterType.MATBED: {
+                        "type": str,
+                        "choices": constants.HusbandryBeddingMaterial.choices,
+                    }, constants.HusbandryParameterType.MATENR: {
+                        "type": str,
+                        "choices": constants.HusbandryEnrichmentMaterial.choices,
+                    }, constants.HusbandryParameterType.MATBOT: {
+                        "type": str,
+                        "choices": constants.HusbandryWaterBottleMaterial.choices,
+                    }, constants.HusbandryParameterType.IDENTI: {
+                        "type": str,
+                        "choices": constants.HusbandryIdentification.choices,
+                    }, constants.HusbandryParameterType.AMBTMP: {
+                        "type": float,
+                    }, constants.HusbandryParameterType.HUMPER: {
+                        "type": float,
+                    }, constants.HusbandryParameterType.PHOTOP: {
+                        "type": float,
+                    }, constants.HusbandryParameterType.FEEDFR: {
+                        "type": str,
+                        "choices": constants.HusbandryFeedingFrequency.choices,
+                    }, constants.HusbandryParameterType.DIET: {
+                        "type": str,
+                        "choices": constants.HusbandryDiet.choices,
+                    }, constants.HusbandryParameterType.WATER: {
+                        "type": str,
+                        "choices": constants.HusbandryWater.choices,
+                    }, constants.HusbandryParameterType.FWQUAL: {
+                        "type": str,
+                    },
+                }, "default_config": {
+                    "type": str,
+                }
+            }
+        },
+        {
+            "name": "remarks",
+            "type": str,
+        },
+    ]
+    husbandry_data = JSONListField(
+        blank=True, help_text="Animal Husbandry PoC", sub_fields=husbandry_subfields
     )
 
     created = models.DateTimeField(auto_now_add=True)
@@ -434,6 +529,32 @@ class Husbandry(models.Model):
     )
 
     water_bottle_material_remarks = models.CharField(max_length=255, blank=True)
+
+    # Oct 5 experiments - START
+    """
+    generic_material_subfields = [
+        {"name": "material_type", "type": str, "choices": constants.HusbandryMaterialTypePoc},
+        {
+            "name": "material_type_other",
+            "label": "Other",
+            "type": str,
+            "only_show_if": {"field": "material_type", "val": "OTH"},
+        },
+        {"name": "material", "type": str, "choices": constants.HusbandryMaterialCombinedPoc},
+        {
+            "name": "material_other",
+            "label": "Other",
+            "type": str,
+            "only_show_if": {"field": "material", "val": "OTH"},
+        },
+    ]
+    generic_material_demo = JSONListField(
+        blank=True,
+        help_text="Generic Material PoC",
+        sub_fields=generic_material_subfields,  # see above note...maybe lose this and just keep generic_material_subfields, and pass that to the widget.
+    )
+    """
+    # Oct 5 experiments - END
 
     animal_identification = models.CharField(
         max_length=3,

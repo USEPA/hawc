@@ -1081,3 +1081,43 @@ table.dataTable td.dt-control{text-align:center;cursor:pointer}table.dataTable t
 form#aniv2-experiment-form {
 	opacity: 0; /* see animalv2 form.js -- that will display it once it's ready/initialized as we want it */
 }
+
+/*
+.hawc-json-list-widget .template-row {
+	display: none;
+}
+
+.hawc-json-list-widget .data-row {
+	border: 1px solid black;
+	margin-bottom: 5px;
+	padding-top: 5px;
+}
+
+.hawc-json-list-widget .sub-row {
+	display: inline-block;
+}
+
+.hawc-json-list-widget .hidden {
+	display: none;
+}
+
+.hawc-json-list-widget .newline-padder {
+	height: 0px;
+}
+
+.hawc-json-list-widget .field-cell, .hawc-json-list-widget .control-cell {
+	display: inline-block;
+	margin-left: 10px;
+}
+
+.hawc-json-list-widget .field-cell label {
+	margin-right: 4px;
+}
+
+.hawc-json-list-widget .control-row {
+	margin-left: 10px;
+}
+*/
+.hawc-json-list-widget table {
+	width: 100%;
+}

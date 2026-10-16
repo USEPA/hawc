@@ -5,7 +5,7 @@ from django.urls import reverse
 
 from ..assessment.autocomplete import DSSToxAutocomplete
 from ..common.autocomplete import AutocompleteSelectWidget, AutocompleteTextWidget
-from ..common.forms import ArrayCheckboxSelectMultiple, BaseFormHelper, CopyForm
+from ..common.forms import ArrayCheckboxSelectMultiple, BaseFormHelper, CopyForm, JSONListWidget
 from . import autocomplete, constants, models
 
 
@@ -238,6 +238,14 @@ class AnimalGroupForm(forms.ModelForm):
     class Meta:
         model = models.AnimalGroup
         exclude = ("experiment",)
+
+        widgets = {
+            "husbandry_data": JSONListWidget(
+                prefix="husbandry_data",
+                row_fields=models.AnimalGroup.husbandry_subfields,
+                render_style="table"
+            )
+        }
 
     def __init__(self, *args, **kwargs):
         experiment = kwargs.pop("parent", None)
