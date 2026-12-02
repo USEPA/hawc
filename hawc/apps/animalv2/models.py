@@ -44,6 +44,7 @@ select the most-relevant option. The option 'other' can be used for atypical stu
         models.CharField(max_length=2, choices=constants.DevelopmentalOrReproductiveToxicityType),
         help_text="Select the type(s) of developmental or reproductive toxicity study.",
         verbose_name="Developmental Toxicity and Reproduction Study Details",
+        blank=True,
     )
     created = models.DateTimeField(auto_now_add=True)
     last_updated = models.DateTimeField(auto_now=True)
@@ -80,70 +81,21 @@ select the most-relevant option. The option 'other' can be used for atypical stu
         return self.study
 
 
-class Chemical(models.Model):
-    objects = managers.ChemicalManager()
-
-    study = models.ForeignKey(Study, on_delete=models.CASCADE, related_name="aniv2_chemicals")
-    name = models.CharField(
-        max_length=255,
-        verbose_name="Chemical name",
-        help_text="""Name of the chemical substance tested in the study. ‘<Not Reported>’ is an appropriate selection if this information is not reported within the document. Trade names and abbreviations are acceptable if they are specified as the tested material. Including the full chemical name or other listed synonyms is not necessary. This field is commonly used for visualizations, so consider using a common acronym, e.g., BPA instead of Bisphenol A.""",
-    )
-    dtxsid = models.ForeignKey(
-        DSSTox,
-        blank=True,
-        null=True,
-        on_delete=models.SET_NULL,
-        verbose_name="Distributed Structure-Searchable Toxicity Database (DSSTox) substance identifier (recommended). When assigning a DTXSID, CASRN and preferred chemical name will populate from DSSTox.",
-        related_name="aniv2_chemicals",
-        help_text=DSSTox.help_text(),
-    )
-    casrn = models.CharField(
-        max_length=40,
-        blank=True,
-        verbose_name="Chemical identifier (CAS)",
-        help_text="""CASRN: CAS (Chemical Abstracts Service) Registry Number. Leave blank if this information is not reported within the document.""",
-    )
-    created = models.DateTimeField(auto_now_add=True)
-    last_updated = models.DateTimeField(auto_now=True)
-
-    BREADCRUMB_PARENT = "study"
-
-    class Meta:
-        ordering = ("id",)
-
-    def __str__(self):
-        return self.name
-
-    def get_assessment(self):
-        return self.study.get_assessment()
-
-    def get_study(self):
-        return self.study
-
-    def get_absolute_url(self):
-        return reverse("animalv2:chemical_detail", args=(self.pk,))
-
-    def get_update_url(self):
-        return reverse("animalv2:chemical_update", args=(self.pk,))
-
-    def get_delete_url(self):
-        return reverse("animalv2:chemical_delete", args=(self.pk,))
-
-    def clone(self):
-        self.id = None
-        self.name = clone_name(self, "name")
-        self.save()
-        return self
-
-
 class TestSubstance(models.Model):
     objects = managers.TestSubstanceManager()
 
     experiment = models.ForeignKey(
         Experiment, on_delete=models.CASCADE, related_name="testsubstances"
     )
-    chemical = models.ForeignKey(Chemical, on_delete=models.CASCADE, related_name="testsubstances")
+    dsstox = models.ForeignKey(
+        DSSTox,
+        blank=True,
+        null=True,
+        on_delete=models.SET_NULL,
+        verbose_name="Distributed Structure-Searchable Toxicity Database (DSSTox) substance identifier (recommended).",
+        related_name="aniv2_testsubstances",
+        help_text=DSSTox.help_text(),
+    )
 
     source = models.CharField(
         max_length=255,
@@ -198,7 +150,7 @@ Other notable information about the test substance in general or special handlin
         return self.experiment.get_study()
 
     def __str__(self):
-        return f"{self.chemical.name} / {self.get_composition_display()}"
+        return f"{self.dsstox} / {self.get_composition_display()}"
 
     def clone(self):
         self.id = None
@@ -391,12 +343,16 @@ class AnimalGroup(models.Model):
     )
 
     husbandry_subfields = [
-        {"name": "parameter_name", "label": "Parameter", "type": str, "choices": constants.HusbandryParameterType},
+        {
+            "name": "parameter_name",
+            "label": "Parameter",
+            "type": str,
+            "choices": constants.HusbandryParameterType,
+        },
         {
             "name": "parameter_value",
             "label": "Value",
             "type": object,
-
             # lets us continue to define correct types, prefill dropdowns, etc.
             # as we add more complicated/freeform JSON data
             "conditional_configuration": {
@@ -404,46 +360,60 @@ class AnimalGroup(models.Model):
                 "if_prereq_equals": {
                     constants.HusbandryParameterType.NUMPER: {
                         "type": int,
-                    }, constants.HusbandryParameterType.RANDOM: {
+                    },
+                    constants.HusbandryParameterType.RANDOM: {
                         "type": str,
                         "choices": constants.HusbandryRandomization.choices,
-                    }, constants.HusbandryParameterType.MATCAG: {
+                    },
+                    constants.HusbandryParameterType.MATCAG: {
                         "type": str,
                         "choices": constants.HusbandryCageMaterial.choices,
-                    }, constants.HusbandryParameterType.MATBED: {
+                    },
+                    constants.HusbandryParameterType.MATBED: {
                         "type": str,
                         "choices": constants.HusbandryBeddingMaterial.choices,
-                    }, constants.HusbandryParameterType.MATENR: {
+                    },
+                    constants.HusbandryParameterType.MATENR: {
                         "type": str,
                         "choices": constants.HusbandryEnrichmentMaterial.choices,
-                    }, constants.HusbandryParameterType.MATBOT: {
+                    },
+                    constants.HusbandryParameterType.MATBOT: {
                         "type": str,
                         "choices": constants.HusbandryWaterBottleMaterial.choices,
-                    }, constants.HusbandryParameterType.IDENTI: {
+                    },
+                    constants.HusbandryParameterType.IDENTI: {
                         "type": str,
                         "choices": constants.HusbandryIdentification.choices,
-                    }, constants.HusbandryParameterType.AMBTMP: {
+                    },
+                    constants.HusbandryParameterType.AMBTMP: {
                         "type": float,
-                    }, constants.HusbandryParameterType.HUMPER: {
+                    },
+                    constants.HusbandryParameterType.HUMPER: {
                         "type": float,
-                    }, constants.HusbandryParameterType.PHOTOP: {
+                    },
+                    constants.HusbandryParameterType.PHOTOP: {
                         "type": float,
-                    }, constants.HusbandryParameterType.FEEDFR: {
+                    },
+                    constants.HusbandryParameterType.FEEDFR: {
                         "type": str,
                         "choices": constants.HusbandryFeedingFrequency.choices,
-                    }, constants.HusbandryParameterType.DIET: {
+                    },
+                    constants.HusbandryParameterType.DIET: {
                         "type": str,
                         "choices": constants.HusbandryDiet.choices,
-                    }, constants.HusbandryParameterType.WATER: {
+                    },
+                    constants.HusbandryParameterType.WATER: {
                         "type": str,
                         "choices": constants.HusbandryWater.choices,
-                    }, constants.HusbandryParameterType.FWQUAL: {
+                    },
+                    constants.HusbandryParameterType.FWQUAL: {
                         "type": str,
                     },
-                }, "default_config": {
+                },
+                "default_config": {
                     "type": str,
-                }
-            }
+                },
+            },
         },
         {
             "name": "remarks",
@@ -1208,7 +1178,6 @@ class StatisticalAnalysis(models.Model):
 
 
 reversion.register(Experiment)
-reversion.register(Chemical)
 reversion.register(TestSubstance)
 reversion.register(Guideline)
 reversion.register(AnimalGroup)
