@@ -1,9 +1,9 @@
 from rest_framework import serializers
 
-from ..assessment.models import DoseUnits, DSSTox, EffectTag, Species, Strain
-from ..assessment.serializers import DSSToxSerializer, SpeciesSerializer, StrainSerializer
-from ..common.serializers import FlexibleChoiceField, IdLookupMixin
-from . import constants, models
+# from ..assessment.models import DoseUnits, DSSTox, EffectTag, Species, Strain
+# from ..assessment.serializers import DSSToxSerializer, SpeciesSerializer, StrainSerializer
+from ..common.serializers import IdLookupMixin
+from . import models
 
 
 class ExperimentSerializer(IdLookupMixin, serializers.ModelSerializer):

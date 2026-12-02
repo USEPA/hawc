@@ -319,7 +319,10 @@ class HusbandryParameterType(models.TextChoices):
     MATENR = "MATENR", "Enrichment Material"
     MATBOT = "MATBOT", "Water Bottle Material"
     IDENTI = "IDENTI", "Animal Identification"
-    AMBTMP = "AMBTMP", "Ambient Temperature (°C)",
+    AMBTMP = (
+        "AMBTMP",
+        "Ambient Temperature (°C)",
+    )
     HUMPER = "HUMPER", "Humidity Percentage"
     PHOTOP = "PHOTOP", "Photo Period"
     FEEDFR = "FEEDFR", "Feeding Frequency"

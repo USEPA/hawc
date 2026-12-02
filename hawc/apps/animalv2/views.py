@@ -4,23 +4,17 @@ from django.forms import BaseForm, modelformset_factory
 from django.http import HttpRequest
 from django.shortcuts import render
 
-from ..assessment.constants import AssessmentViewPermissions
-from ..common.forms import FormsetGenericFormHelper
 from ..common.htmx import HtmxViewSet, Item, action, can_edit, can_view
 from ..common.views import (
-    BaseCopyForm,
     BaseCreate,
     BaseDelete,
     BaseDetail,
-    BaseFilterList,
-    BaseList,
     BaseUpdate,
-    FormsetConfiguration,
     create_object_log,
 )
 from ..mgmt.views import EnsureExtractionStartedMixin
 from ..study.models import Study
-from . import filterset, forms, models
+from . import forms, models
 
 # TODO - make sure HTML views efficiently query database, HTMX views lower priority
 
@@ -227,7 +221,7 @@ class ExperimentChildViewSet(HtmxViewSet):
             context["customTemplateScriptContext"] = self.model.get_custom_context(
                 self.request.item.assessment, context["form"]
             )
-        except Exception as e:
+        except Exception:
             context["customTemplateScriptContext"] = {}
 
         formsets = kwargs.get("formsets", [])

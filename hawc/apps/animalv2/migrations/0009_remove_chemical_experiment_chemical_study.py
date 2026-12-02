@@ -5,21 +5,25 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('animalv2', '0008_alter_experiment_study_chemical'),
-        ('study', '0012_study_eco'),
+        ("animalv2", "0008_alter_experiment_study_chemical"),
+        ("study", "0012_study_eco"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='chemical',
-            name='experiment',
+            model_name="chemical",
+            name="experiment",
         ),
         migrations.AddField(
-            model_name='chemical',
-            name='study',
-            field=models.ForeignKey(default=None, on_delete=django.db.models.deletion.CASCADE, related_name='aniv2_chemicals', to='study.study'),
+            model_name="chemical",
+            name="study",
+            field=models.ForeignKey(
+                default=None,
+                on_delete=django.db.models.deletion.CASCADE,
+                related_name="aniv2_chemicals",
+                to="study.study",
+            ),
             preserve_default=False,
         ),
     ]

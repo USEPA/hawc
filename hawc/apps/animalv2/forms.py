@@ -1,7 +1,6 @@
 from crispy_forms import layout as cfl
 from django import forms
 from django.forms import ModelForm
-from django.urls import reverse
 
 from ..common.forms import ArrayCheckboxSelectMultiple, BaseFormHelper, JSONListWidget
 from . import constants, models

@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('animalv2', '0014_husbandry'),
+        ("animalv2", "0014_husbandry"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='husbandry',
-            name='water_remarks',
+            model_name="husbandry",
+            name="water_remarks",
             field=models.CharField(blank=True, max_length=255),
         ),
     ]

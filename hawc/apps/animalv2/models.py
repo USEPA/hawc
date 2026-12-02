@@ -1,5 +1,5 @@
+# ruff: noqa: RUF001
 import json
-from typing import Self
 
 import reversion
 from django.contrib.postgres.fields import ArrayField
@@ -9,10 +9,9 @@ from django.forms import ModelForm
 from django.urls import reverse
 
 from ..assessment.models import Assessment, BaseEndpoint, DSSTox
-from ..common.models import JSONListField, clone_name
-from ..study.models import Study
-from ..vocab.constants import ObservationStatus, VocabularyNamespace
-from ..vocab.models import Guideline, GuidelineProfile, Term
+from ..common.models import JSONListField
+from ..vocab.constants import VocabularyNamespace
+from ..vocab.models import Term
 from . import constants, managers
 
 # TODO - related_name is currently a mishmash of plain names (e.g. 'testsubstances') and model-name-convention where there were conflicts with aniv2 (e.g. 'aniv2_dosegroups'). Let's take a pass and do EVRYTHING as aniv2_xxx; means redoing migrations (which we should likely do anyway), but also updating the templates in particular, and probabyl some python code. Do it at the end but let's start using aniv2 going forward...
@@ -34,8 +33,7 @@ class Experiment(models.Model):
         default="",
         max_length=3,
         choices=constants.ExperimentType.choices,
-        help_text="""Classification to describe animal toxicity testing that was conducted. Based on either dose period, subjects involved, or measured effects of interest, 
-select the most-relevant option. The option 'other' can be used for atypical study designs.""",
+        help_text="""Classification to describe animal toxicity testing that was conducted. Based on either dose period, subjects involved, or measured effects of interest, select the most-relevant option. The option 'other' can be used for atypical study designs.""",
     )
     experiment_type_other = models.CharField(
         blank=True, default="", verbose_name="Other Experiment Type Details"
@@ -99,8 +97,7 @@ class TestSubstance(models.Model):
 
     source = models.CharField(
         max_length=255,
-        help_text="""Any pertinent information regarding a substance’s origin (the corporation, organization, or facility that produced the substance) and catalog number if available. 
-Other notable information about the test substance in general or special handling of the chemical, such as milling, can be noted in this field.""",
+        help_text="""Any pertinent information regarding a substance’s origin (the corporation, organization, or facility that produced the substance) and catalog number if available. Other notable information about the test substance in general or special handling of the chemical, such as milling, can be noted in this field.""",
     )
 
     composition = models.CharField(
@@ -182,8 +179,7 @@ class Guideline(models.Model):
         max_length=255,
         blank=True,
         verbose_name="Guideline number",
-        help_text="""Number associated with the OCSPP or OECD guideline that a study (most closely) adheres to. Guideline numbers are differentiated by the distinct number proceeding 870/890, as dictated by the EPA Health Effects Test Guidelines. 
-The guideline number should be entered in the box with both the acronym and full number. For example, “OPPTS 870.3700.”""",
+        help_text="""Number associated with the OCSPP or OECD guideline that a study (most closely) adheres to. Guideline numbers are differentiated by the distinct number proceeding 870/890, as dictated by the EPA Health Effects Test Guidelines. <p>The guideline number should be entered in the box with both the acronym and full number. For example, “OPPTS 870.3700.”""",
     )
 
     version_year = models.CharField(
@@ -1094,7 +1090,6 @@ class AnimalV2Endpoint(BaseEndpoint):
 
     @classmethod
     def get_vocabulary_settings(cls, assessment: Assessment, form: ModelForm) -> str:
-        print(f"RUNNING CUSTOM GET_VOCAB_SETTINGS FOR ANIv2")
         try:
             vocab = VocabularyNamespace(assessment.vocabulary) if assessment.vocabulary else None
             return json.dumps(
@@ -1116,7 +1111,7 @@ class AnimalV2Endpoint(BaseEndpoint):
                 }
             )
         except Exception as e:
-            print(f"exception during AnimalV2Endpoint.get_vocabulary_settings: '{e}'")
+            print(f"exception during AnimalV2Endpoint.get_vocabulary_settings: '{e}'")  # noqa: T201
 
     def save(self, *args, **kwargs):
         # ensure our controlled vocabulary terms don't have leading/trailing whitespace

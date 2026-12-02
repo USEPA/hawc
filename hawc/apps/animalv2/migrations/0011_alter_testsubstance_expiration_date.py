@@ -4,15 +4,14 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('animalv2', '0010_testsubstance'),
+        ("animalv2", "0010_testsubstance"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='testsubstance',
-            name='expiration_date',
-            field=models.DateField(help_text='Provide the expiration date or re-test date'),
+            model_name="testsubstance",
+            name="expiration_date",
+            field=models.DateField(help_text="Provide the expiration date or re-test date"),
         ),
     ]

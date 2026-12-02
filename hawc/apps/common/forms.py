@@ -1,4 +1,5 @@
-import html, json
+import html
+import json
 from collections.abc import Sequence
 from typing import Any
 
@@ -500,6 +501,7 @@ class FormsetGenericFormHelper(BaseFormHelper):
         self.form_tag = False
         self.template = "bootstrap4/table_inline_formset.html"
 
+
 # TODO -- real verification/casting on submit! cleanup? non-table rendering? min/max/etc. validators? labels? (e.g. help?). refactoring? etc.
 class JSONListWidget(forms.TextInput):
     # hacky - Media doesn't seem to get loaded for these htmx interfaces...
@@ -517,7 +519,7 @@ class JSONListWidget(forms.TextInput):
         js = ["json_list_widget_demo.js"]
     """
 
-    def __init__(self, prefix, row_fields, render_style = "table", attrs=None):
+    def __init__(self, prefix, row_fields, render_style="table", attrs=None):
         super().__init__(attrs)
         self.prefix = prefix
         self.row_fields = row_fields
@@ -541,7 +543,9 @@ class JSONListWidget(forms.TextInput):
         for field_def in self.row_fields:
             row_schema = {"name": field_def["name"], "type": field_def["type"].__name__}
 
-            row_schema["label"] = field_def["label"] if "label" in field_def else field_def["name"].title()
+            row_schema["label"] = (
+                field_def["label"] if "label" in field_def else field_def["name"].title()
+            )
 
             if "choices" in field_def:
                 safe_choices = []
@@ -560,9 +564,7 @@ class JSONListWidget(forms.TextInput):
                 safe_prereq = {}
                 for key in prereq_section:
                     field_section = prereq_section[key]
-                    safe_prereq[key] = {
-                        "type": field_section.get("type", str).__name__
-                    }
+                    safe_prereq[key] = {"type": field_section.get("type", str).__name__}
 
                     if "choices" in field_section:
                         safe_choices = []
@@ -573,9 +575,7 @@ class JSONListWidget(forms.TextInput):
                 row_schema["conditional_configuration"] = {
                     "dependent_on": cc["dependent_on"],
                     "if_prereq_equals": safe_prereq,
-                    "default_cfg": {
-                        "type": default_section.get("type", str).__name__
-                    }
+                    "default_cfg": {"type": default_section.get("type", str).__name__},
                 }
 
             json_safe_schema.append(row_schema)
@@ -583,15 +583,15 @@ class JSONListWidget(forms.TextInput):
         return json.dumps(json_safe_schema)
 
     def render(self, name, value, attrs=None, renderer=None):
-        print(f">>>> JSONListWidget::render [{name}]/[{value}]")
+        # print(f">>>> JSONListWidget::render [{name}]/[{value}]")
         context = self.get_context(name, value, attrs)
 
-        context_val = context['widget']['value']
+        context_val = context["widget"]["value"]
         # parsed = json.loads(value)
 
         widget_html = f"<div class='hawc-json-list-widget' data-render-style='{self.render_style}' data-prefix='{self.prefix}' data-schema='{html.escape(self.jsonify_schema())}' data-preload='{html.escape(context_val)}' data-contextual-widget-name='{context['widget']['name']}'>"
         widget_html += "ERROR - initializeWidgetUi not called..."
-        widget_html += f"</div>"
+        widget_html += "</div>"
 
         """
         row_idx = -1
@@ -736,9 +736,9 @@ class JSONListWidget(forms.TextInput):
                     else:
                         if field_type is object:
                             # this means some subbehavior was defined
-                            print(f"NEED TO CAST BASED ON {self.row_fields} / {key}")
+                            # print(f"NEED TO CAST BASED ON {self.row_fields} / {key}")
                             # typed_val = f"TODO_OBJ_CASTING ({val})"
-                            typed_val = str(val) # TEMP PLACEHOLDER FOR EPA DEMO
+                            typed_val = str(val)  # TEMP PLACEHOLDER FOR EPA DEMO
                         else:
                             # normal behavior - cast it
                             typed_val = field_type(val)

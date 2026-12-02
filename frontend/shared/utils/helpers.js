@@ -422,7 +422,7 @@ const helpers = {
          * otherFields can be a single jquery element or an array of them.
          *
          * Note this doesn't support complex logic ("show this field if these three
-         * other fields have these certain values", "show this field if this other 
+         * other fields have these certain values", "show this field if this other
          * field has any one of the following values"). Just simple:
          *
          * one field/val -> show/hide other field(s)
@@ -436,12 +436,12 @@ const helpers = {
             otherVals = [otherVals];
         }
 
-        let otherParents = otherFields.map((x) => x.parents(".form-group"));
+        let otherParents = otherFields.map(x => x.parents(".form-group"));
 
         let showOrHide = function () {
             let selectedVal = primaryField.val();
 
-            for (let i = 0 ; i < otherFields.length ; i++) {
+            for (let i = 0; i < otherFields.length; i++) {
                 let otherField = otherFields[i];
 
                 // if (selectedVal == otherVals) {
@@ -450,13 +450,15 @@ const helpers = {
                 } else {
                     otherParents[i].hide();
 
-					if (otherField.attr("type") == "checkbox") {
-						otherField.parents(".form-group").find("input[type='checkbox']").prop("checked", false);
-					} else {
-						otherField.val(""); // wipe the value if you switch off of "Other"
-					}
+                    if (otherField.attr("type") == "checkbox") {
+                        otherField
+                            .parents(".form-group")
+                            .find("input[type='checkbox']")
+                            .prop("checked", false);
+                    } else {
+                        otherField.val(""); // wipe the value if you switch off of "Other"
+                    }
                 }
-
             }
         };
 

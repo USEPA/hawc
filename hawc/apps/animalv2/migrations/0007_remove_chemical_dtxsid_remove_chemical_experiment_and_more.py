@@ -5,196 +5,234 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('animalv2', '0006_remove_chemical_comments_remove_chemical_purity_and_more'),
+        ("animalv2", "0006_remove_chemical_comments_remove_chemical_purity_and_more"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='chemical',
-            name='dtxsid',
+            model_name="chemical",
+            name="dtxsid",
         ),
         migrations.RemoveField(
-            model_name='chemical',
-            name='experiment',
+            model_name="chemical",
+            name="experiment",
         ),
         migrations.RemoveField(
-            model_name='treatment',
-            name='chemical',
+            model_name="treatment",
+            name="chemical",
         ),
         migrations.RemoveField(
-            model_name='dataextraction',
-            name='endpoint',
+            model_name="dataextraction",
+            name="endpoint",
         ),
         migrations.RemoveField(
-            model_name='dataextraction',
-            name='experiment',
+            model_name="dataextraction",
+            name="experiment",
         ),
         migrations.RemoveField(
-            model_name='dataextraction',
-            name='observation_timepoint',
+            model_name="dataextraction",
+            name="observation_timepoint",
         ),
         migrations.RemoveField(
-            model_name='dataextraction',
-            name='treatment',
+            model_name="dataextraction",
+            name="treatment",
         ),
         migrations.RemoveField(
-            model_name='doseresponsegroupleveldata',
-            name='data_extraction',
+            model_name="doseresponsegroupleveldata",
+            name="data_extraction",
         ),
         migrations.RemoveField(
-            model_name='doseresponseanimalleveldata',
-            name='data_extraction',
+            model_name="doseresponseanimalleveldata",
+            name="data_extraction",
         ),
         migrations.RemoveField(
-            model_name='dosegroup',
-            name='dose_units',
+            model_name="dosegroup",
+            name="dose_units",
         ),
         migrations.RemoveField(
-            model_name='dosegroup',
-            name='treatment',
+            model_name="dosegroup",
+            name="treatment",
         ),
         migrations.RemoveField(
-            model_name='endpoint',
-            name='additional_tags',
+            model_name="endpoint",
+            name="additional_tags",
         ),
         migrations.RemoveField(
-            model_name='endpoint',
-            name='effect_subtype_term',
+            model_name="endpoint",
+            name="effect_subtype_term",
         ),
         migrations.RemoveField(
-            model_name='endpoint',
-            name='effect_term',
+            model_name="endpoint",
+            name="effect_term",
         ),
         migrations.RemoveField(
-            model_name='endpoint',
-            name='experiment',
+            model_name="endpoint",
+            name="experiment",
         ),
         migrations.RemoveField(
-            model_name='endpoint',
-            name='name_term',
+            model_name="endpoint",
+            name="name_term",
         ),
         migrations.RemoveField(
-            model_name='endpoint',
-            name='organ_term',
+            model_name="endpoint",
+            name="organ_term",
         ),
         migrations.RemoveField(
-            model_name='endpoint',
-            name='system_term',
+            model_name="endpoint",
+            name="system_term",
         ),
         migrations.RemoveField(
-            model_name='observationtime',
-            name='endpoint',
+            model_name="observationtime",
+            name="endpoint",
         ),
         migrations.RemoveField(
-            model_name='observation',
-            name='endpoint',
+            model_name="observation",
+            name="endpoint",
         ),
         migrations.RemoveField(
-            model_name='observation',
-            name='experiment',
+            model_name="observation",
+            name="experiment",
         ),
         migrations.RemoveField(
-            model_name='studylevelvalue',
-            name='study',
+            model_name="studylevelvalue",
+            name="study",
         ),
         migrations.RemoveField(
-            model_name='studylevelvalue',
-            name='units',
+            model_name="studylevelvalue",
+            name="units",
         ),
         migrations.RemoveField(
-            model_name='treatment',
-            name='experiment',
+            model_name="treatment",
+            name="experiment",
         ),
         migrations.RemoveField(
-            model_name='experiment',
-            name='guideline_deviations',
+            model_name="experiment",
+            name="guideline_deviations",
         ),
         migrations.RemoveField(
-            model_name='experiment',
-            name='guideline_name',
+            model_name="experiment",
+            name="guideline_name",
         ),
         migrations.RemoveField(
-            model_name='experiment',
-            name='guideline_number',
+            model_name="experiment",
+            name="guideline_number",
         ),
         migrations.RemoveField(
-            model_name='experiment',
-            name='guideline_version_year',
+            model_name="experiment",
+            name="guideline_version_year",
         ),
         migrations.RemoveField(
-            model_name='experiment',
-            name='has_guideline',
+            model_name="experiment",
+            name="has_guideline",
         ),
         migrations.RemoveField(
-            model_name='experiment',
-            name='route_of_administration',
+            model_name="experiment",
+            name="route_of_administration",
         ),
         migrations.RemoveField(
-            model_name='experiment',
-            name='route_of_administration_other',
+            model_name="experiment",
+            name="route_of_administration_other",
         ),
         migrations.RemoveField(
-            model_name='experiment',
-            name='study_type',
+            model_name="experiment",
+            name="study_type",
         ),
         migrations.RemoveField(
-            model_name='experiment',
-            name='study_type_other',
+            model_name="experiment",
+            name="study_type_other",
         ),
         migrations.AddField(
-            model_name='experiment',
-            name='dev_or_repro_toxicity_types',
-            field=django.contrib.postgres.fields.ArrayField(base_field=models.CharField(choices=[('RE', 'Reproduction studies (one, two and multi-generational studies'), ('DN', 'Developmental neurotoxicity'), ('DI', 'Developmental immunotoxicity studies '), ('PD', 'Pubertal development '), ('FR', 'Female reproductive toxicity'), ('EF', 'Embryo-fetal development studies'), ('PP', 'Perinatal/postnatal development')], max_length=2), default=[], help_text='Select the type(s) of developmental or reproductive toxicity study.', size=None, verbose_name='Developmental Toxicity and Reproduction Study Details'),
+            model_name="experiment",
+            name="dev_or_repro_toxicity_types",
+            field=django.contrib.postgres.fields.ArrayField(
+                base_field=models.CharField(
+                    choices=[
+                        ("RE", "Reproduction studies (one, two and multi-generational studies"),
+                        ("DN", "Developmental neurotoxicity"),
+                        ("DI", "Developmental immunotoxicity studies "),
+                        ("PD", "Pubertal development "),
+                        ("FR", "Female reproductive toxicity"),
+                        ("EF", "Embryo-fetal development studies"),
+                        ("PP", "Perinatal/postnatal development"),
+                    ],
+                    max_length=2,
+                ),
+                default=[],
+                help_text="Select the type(s) of developmental or reproductive toxicity study.",
+                size=None,
+                verbose_name="Developmental Toxicity and Reproduction Study Details",
+            ),
             preserve_default=False,
         ),
         migrations.AddField(
-            model_name='experiment',
-            name='experiment_type',
-            field=models.CharField(blank=True, choices=[('ACU', 'acute'), ('SHT', 'short-term'), ('SCT', 'sub-chronic toxicity'), ('CT', 'chronic toxicity'), ('CAN', 'cancer'), ('DTR', 'developmental toxicity and repro'), ('MUT', 'mutagenicity'), ('NR', 'not reported'), ('OTH', 'other')], default='', help_text="Classification to describe animal toxicity testing that was conducted. Based on either dose period, subjects involved, or measured effects of interest, \nselect the most-relevant option. The option 'other' can be used for atypical study designs.", max_length=3),
+            model_name="experiment",
+            name="experiment_type",
+            field=models.CharField(
+                blank=True,
+                choices=[
+                    ("ACU", "acute"),
+                    ("SHT", "short-term"),
+                    ("SCT", "sub-chronic toxicity"),
+                    ("CT", "chronic toxicity"),
+                    ("CAN", "cancer"),
+                    ("DTR", "developmental toxicity and repro"),
+                    ("MUT", "mutagenicity"),
+                    ("NR", "not reported"),
+                    ("OTH", "other"),
+                ],
+                default="",
+                help_text="Classification to describe animal toxicity testing that was conducted. Based on either dose period, subjects involved, or measured effects of interest, \nselect the most-relevant option. The option 'other' can be used for atypical study designs.",
+                max_length=3,
+            ),
         ),
         migrations.AddField(
-            model_name='experiment',
-            name='experiment_type_other',
-            field=models.CharField(blank=True, default='', verbose_name='Other Experiment Type Details'),
+            model_name="experiment",
+            name="experiment_type_other",
+            field=models.CharField(
+                blank=True, default="", verbose_name="Other Experiment Type Details"
+            ),
         ),
         migrations.AlterField(
-            model_name='experiment',
-            name='name',
-            field=models.CharField(help_text='Short-text used to describe the experiment (i.e. 2-Year Cancer Bioassay, 10-Day Oral, 28-Day Inhalation, etc.) using title style (all words capitalized). If study contains more than one chemical, then also include the chemical name (e.g. 28-Day Oral PFBS).', max_length=255, verbose_name='Experiment name'),
+            model_name="experiment",
+            name="name",
+            field=models.CharField(
+                help_text="Short-text used to describe the experiment (i.e. 2-Year Cancer Bioassay, 10-Day Oral, 28-Day Inhalation, etc.) using title style (all words capitalized). If study contains more than one chemical, then also include the chemical name (e.g. 28-Day Oral PFBS).",
+                max_length=255,
+                verbose_name="Experiment name",
+            ),
         ),
         migrations.DeleteModel(
-            name='AnimalGroup',
+            name="AnimalGroup",
         ),
         migrations.DeleteModel(
-            name='Chemical',
+            name="Chemical",
         ),
         migrations.DeleteModel(
-            name='DoseResponseGroupLevelData',
+            name="DoseResponseGroupLevelData",
         ),
         migrations.DeleteModel(
-            name='DataExtraction',
+            name="DataExtraction",
         ),
         migrations.DeleteModel(
-            name='DoseResponseAnimalLevelData',
+            name="DoseResponseAnimalLevelData",
         ),
         migrations.DeleteModel(
-            name='DoseGroup',
+            name="DoseGroup",
         ),
         migrations.DeleteModel(
-            name='Endpoint',
+            name="Endpoint",
         ),
         migrations.DeleteModel(
-            name='ObservationTime',
+            name="ObservationTime",
         ),
         migrations.DeleteModel(
-            name='Observation',
+            name="Observation",
         ),
         migrations.DeleteModel(
-            name='StudyLevelValue',
+            name="StudyLevelValue",
         ),
         migrations.DeleteModel(
-            name='Treatment',
+            name="Treatment",
         ),
     ]
