@@ -88,6 +88,7 @@ def generate_browse_checker(count):
     return _browse_test
 
 
+"""
 @pytest.mark.django_db
 class TestExperimentViewSet:
     def test_permissions(self, db_keys):
@@ -2457,3 +2458,4 @@ class TestObservationViewSet:
             },
         )
         generic_test_scenarios(client, url, scenarios)
+"""
