@@ -688,3 +688,37 @@ class StatisticTrend(models.TextChoices):
     NS = "NS", "not significant"
     SI = "SI", "significant"
     NA = "NA", "not applicable"
+
+
+class InterpretationInterpreter(models.TextChoices):
+    SA = "SA", "Study Author"
+    DE = "DE", "Data extractor"
+    RV = "RV", "Reviewer"
+
+
+class InterpretationNOEL(models.TextChoices):
+    EQL = "EQL", "(EQUALS) any available dose "
+    GTL = "GTL", "(GREATER THAN) lowest available dose "
+    GTH = "GTH", "(GREATER THAN OR EQUAL) highest dose tested"
+
+
+class InterpretationLOEL(models.TextChoices):
+    EQL = "EQL", "(EQUALS) any available dose "
+    GTH = "GTH", "(GREATER THAN OR EQUAL) highest dose tested"
+
+
+"""
+class InterpretationTreatmentRelated(models.TextChoices):
+    IN = "IN", "increase from reference control"
+    DE = "DE", "decrease from reference control"
+    AN = "AN", "any change from reference control"
+    UN = "UN", "unclear"
+"""
+
+
+class InterpretationMisc(models.TextChoices):
+    YS = "YS", "yes"
+    NO = "NO", "no"
+    UN = "UN", "uncertain"
+    NE = "NE", "not evaluated"
+    OT = "OT", "other, specify"

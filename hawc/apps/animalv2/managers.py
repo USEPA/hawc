@@ -43,3 +43,7 @@ class StatisticalAnalysisManager(BaseManager):
 
 class DoseResponseDataManager(BaseManager):
     assessment_relation = "experiment__study__assessment"
+
+
+class InterpretationManager(BaseManager):
+    assessment_relation = "experiment__study__assessment"

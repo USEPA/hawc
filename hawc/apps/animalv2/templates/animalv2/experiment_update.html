@@ -191,6 +191,24 @@
     </div>
   </div>
 
+  <div class="card my-4 mx-2">
+    <div class="card-body">
+      {% url 'animalv2:interpretation-htmx' object.pk 'create' as interpretation_create %}
+      {% include "common/fragments/_create_card.html" with title="Endpoint Interpretations" hx_get=interpretation_create hx_target=".interpretation-edit-row.create-row" model="interpretation" btn_text="Add Row" %}
+      <table class="table table-sm table-striped-invert">
+        {% bs4_colgroup '30,30,30,10' %}
+        {% bs4_thead 'Endpoint,Interpreter,Details,Edit' %}
+        <tbody id="interpretation-tbody">
+          {% for object in object.aniv2_interpretations.all %}
+            {% include "animalv2/fragments/interpretation_row.html" %}
+          {% endfor %}
+          {% include "common/fragments/_create_one.html" with text='No interpretations to display. Click "Add Row" to create one.' %}
+          {% include "common/fragments/_create_row.html" with model="interpretation" first=True %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
 
   <div class="well text-center">
     <a class="btn btn-light my-3" href="{{object.get_absolute_url}}" id="animalv2-page-cancel"><i class="fa fa-fw fa-times"></i>Cancel</a>

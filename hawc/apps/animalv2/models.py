@@ -1232,6 +1232,132 @@ class DoseResponseData(models.Model):
         return self
 
 
+class Interpretation(models.Model):
+    objects = managers.InterpretationManager()
+
+    experiment = models.ForeignKey(
+        Experiment, on_delete=models.CASCADE, related_name="aniv2_interpretations"
+    )
+
+    endpoint = models.ForeignKey(
+        AnimalV2Endpoint, on_delete=models.CASCADE, related_name="aniv2_interpretations"
+    )
+
+    interpreter = models.CharField(
+        max_length=2,
+        choices=constants.InterpretationInterpreter.choices,
+        help_text="""Select who made the interpretation (e.g. Study Author, data Extractor, Reviewer)""",
+    )
+
+    interpreter_details = models.CharField(
+        max_length=255,
+        verbose_name="Enter the name of interpreter and the date the interpretation was recorded.",
+    )
+
+    noel = models.CharField(
+        blank=True,
+        default="",
+        max_length=3,
+        verbose_name="No Observed Effect Level (NOEL)",
+        choices=constants.InterpretationNOEL.choices,
+        help_text="""Select the No Observed Effect Level (NOEL) for the endpoint. NOEL is always greater than 0.""",
+    )
+
+    loel = models.CharField(
+        blank=True,
+        default="",
+        max_length=3,
+        verbose_name="Lowest Observed Effect Level (LOEL)",
+        choices=constants.InterpretationLOEL.choices,
+        help_text="""Select the Lowest Observed Effect Level (LOEL) for the endpoint. Note that the LOEL is the lowest non-vehicle dose that can be tested.""",
+    )
+
+    """
+    treatment_related = models.CharField(
+        blank=True,
+        default="",
+        max_length=2,
+        choices=constants.InterpretationTreatmentRelated.choices,
+        help_text="Indicate the overall direction of change across doses relative to the reference or comparator group.",
+    )
+    """
+
+    experiment_type = models.CharField(
+        blank=True,
+        default="",
+        max_length=3,
+        choices=constants.ExperimentType.choices,
+        help_text="""Classification to describe animal toxicity testing that was conducted. Based on either dose period, subjects involved, or measured effects of interest, select the most-relevant option. The option 'other' can be used for atypical study designs.""",
+    )
+
+    adverse = models.CharField(
+        blank=True,
+        default="",
+        max_length=2,
+        choices=constants.InterpretationMisc.choices,
+        help_text="""Reviewer determination of whether the observed effect represents an adverse effect. Select uncertain when the available information is insufficient to make a clear determination and not evaluated when adversity was not assessed.""",
+    )
+
+    adverse_remarks = models.TextField(
+        blank=True,
+        default="",
+        max_length=2500,
+        help_text="Provide the basis for the determination of whether the effect is adverse. Summarize the study author, data extractor, or reviewer rationale, including relevant consideration such as magnitude, severity, persistence, functional impact, or associated findings.",
+    )
+
+    biologically_significant = models.CharField(
+        blank=True,
+        default="",
+        max_length=2,
+        choices=constants.InterpretationMisc.choices,
+        help_text="""Reviewer determination of whether the observed effect is biologically meaningful, considering factors such as magnitude, dose-response, consistency, biological plausibility, normal biological variation, and related findings. Biological significance does not require statistical significance and does not necessarily imply adversity.""",
+    )
+
+    biologically_significant_remarks = models.TextField(
+        blank=True,
+        default="",
+        max_length=2500,
+        help_text="Provide the basis for the determination of whether the effect is biologically significant. Summarize the study author, data extractor, or reviewer rationale, including relevant consideration the effect biologically meaningful or not, including relevant information such as magnitude, consistency, dose-response pattern, biological relevance, or relationship to other findings.",
+    )
+
+    treatment_related = models.CharField(
+        blank=True,
+        default="",
+        max_length=2,
+        choices=constants.InterpretationMisc.choices,
+        help_text="""Reviewer determination of whether the observed effect is attributable to treatment with the test substance. Consider dose-response, temporal relationship, consistency, biological plausibility, concurrent and historical information when available, and other relevant findings.""",
+    )
+
+    treatment_related_remarks = models.TextField(
+        blank=True,
+        default="",
+        max_length=2500,
+        help_text="Provide the basis for the determination of whether the effect is attributable to treatment with the test substance. Summarize the rationale including relevant considerations such as dose response pattern, temporal relationships, consistency across related endpoints, comparator response, or other study findings.",
+    )
+
+    reviewer_interpretation = models.TextField(
+        max_length=2500,
+        help_text="Reviewer’s overall interpretation of the endpoint result based on the reported data and relevant biological and statistical considerations. This field should capture the reviewer’s conclusion rather than reproduce the study author’s interpretation.",
+    )
+
+    created = models.DateTimeField(auto_now_add=True)
+    last_updated = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("id",)
+
+    def get_assessment(self):
+        return self.experiment.get_assessment()
+
+    def get_study(self):
+        return self.experiment.get_study()
+
+    def clone(self):
+        self.id = None
+        self.save()
+        return self
+
+
 reversion.register(Experiment)
 reversion.register(TestSubstance)
 reversion.register(Guideline)
@@ -1243,3 +1369,4 @@ reversion.register(DosePreparation)
 reversion.register(AnimalV2Endpoint)
 reversion.register(StatisticalAnalysis)
 reversion.register(DoseResponseData)
+reversion.register(Interpretation)

@@ -86,4 +86,9 @@ urlpatterns = [
         views.DoseResponseDataViewSet.as_view(),
         name="doseresponsedata-htmx",
     ),
+    path(
+        "interpretation/<int:pk>/<slug:action>/",
+        views.InterpretationViewSet.as_view(),
+        name="interpretation-htmx",
+    ),
 ]

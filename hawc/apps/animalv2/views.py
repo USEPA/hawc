@@ -321,3 +321,9 @@ class DoseResponseDataViewSet(ExperimentChildViewSet):
     model = models.DoseResponseData
     form_class = forms.DoseResponseDataForm
     detail_fragment = "animalv2/fragments/doseresponsedata_row.html"
+
+
+class InterpretationViewSet(ExperimentChildViewSet):
+    model = models.Interpretation
+    form_class = forms.InterpretationForm
+    detail_fragment = "animalv2/fragments/interpretation_row.html"

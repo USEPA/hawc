@@ -372,3 +372,25 @@ class DoseResponseDataForm(forms.ModelForm):
         helper.form_tag = False
 
         return helper
+
+
+class InterpretationForm(forms.ModelForm):
+    class Meta:
+        model = models.Interpretation
+        exclude = ("experiment",)
+
+    def __init__(self, *args, **kwargs):
+        experiment = kwargs.pop("parent", None)
+        prefix = f"interpretation-{kwargs.get('instance').pk if 'instance' in kwargs else 'new'}"
+        super().__init__(*args, prefix=prefix, **kwargs)
+        if experiment:
+            self.instance.experiment = experiment
+
+        self.fields["endpoint"].queryset = self.instance.experiment.aniv2_endpoints.all()
+
+    @property
+    def helper(self):
+        helper = BaseFormHelper(self)
+        helper.form_tag = False
+
+        return helper
