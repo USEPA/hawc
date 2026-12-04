@@ -349,9 +349,9 @@ class DoseResponseDataForm(forms.ModelForm):
 
         self.fields["endpoint"].queryset = self.instance.experiment.aniv2_endpoints.all()
         self.fields["dose_group"].queryset = self.instance.experiment.aniv2_dosegroups.all()
-        self.fields[
-            "comparator_dose_group"
-        ].queryset = self.instance.experiment.aniv2_dosegroups.all()
+        self.fields["comparator_dose_group"].queryset = models.DoseGroup.objects.filter(
+            experiment=self.instance.experiment, dose_group_type=constants.DoseGroupType.REF
+        )
 
     def clean(self):
         data = super().clean()
@@ -362,6 +362,9 @@ class DoseResponseDataForm(forms.ModelForm):
             dose_group.id == comparator_dose_group.id
         ):  # etc. etc. -- spec says "eligible values = dose groups associated  with the same experiment and eligible for use as a comparator AND NOT =Dose Group ID AND NOT = Vehicle"...some of this maybe we can prefill the UI with legal values and/or do some client-side validation and/or catch it here...
             msg = "Dose Group and Comparator Dose Group cannot be identical"
+            self.add_error("comparator_dose_group", msg)
+        elif comparator_dose_group.dose_group_type != constants.DoseGroupType.REF:
+            msg = "Comparator Dose Group must be of type 'Reference / Comparator'"  # should never happen given queryset definition, but just in case...
             self.add_error("comparator_dose_group", msg)
 
         return data
