@@ -5,44 +5,123 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('animalv2', '0023_remove_testsubstance_chemical_testsubstance_dsstox_and_more'),
+        ("animalv2", "0023_remove_testsubstance_chemical_testsubstance_dsstox_and_more"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='experiment',
-            name='experiment_type',
-            field=models.CharField(blank=True, choices=[('ACU', 'acute'), ('SHT', 'short-term'), ('SCT', 'sub-chronic toxicity'), ('CT', 'chronic toxicity'), ('CAN', 'cancer'), ('DTR', 'developmental toxicity and repro'), ('MUT', 'mutagenicity'), ('NR', 'not reported'), ('OTH', 'other')], default='', help_text="Classification to describe animal toxicity testing that was conducted. Based on either dose period, subjects involved, or measured effects of interest, select the most-relevant option. The option 'other' can be used for atypical study designs.", max_length=3),
+            model_name="experiment",
+            name="experiment_type",
+            field=models.CharField(
+                blank=True,
+                choices=[
+                    ("ACU", "acute"),
+                    ("SHT", "short-term"),
+                    ("SCT", "sub-chronic toxicity"),
+                    ("CT", "chronic toxicity"),
+                    ("CAN", "cancer"),
+                    ("DTR", "developmental toxicity and repro"),
+                    ("MUT", "mutagenicity"),
+                    ("NR", "not reported"),
+                    ("OTH", "other"),
+                ],
+                default="",
+                help_text="Classification to describe animal toxicity testing that was conducted. Based on either dose period, subjects involved, or measured effects of interest, select the most-relevant option. The option 'other' can be used for atypical study designs.",
+                max_length=3,
+            ),
         ),
         migrations.AlterField(
-            model_name='guideline',
-            name='number',
-            field=models.CharField(blank=True, help_text='Number associated with the OCSPP or OECD guideline that a study (most closely) adheres to. Guideline numbers are differentiated by the distinct number proceeding 870/890, as dictated by the EPA Health Effects Test Guidelines. <p>The guideline number should be entered in the box with both the acronym and full number. For example, “OPPTS 870.3700.”', max_length=255, verbose_name='Guideline number'),
+            model_name="guideline",
+            name="number",
+            field=models.CharField(
+                blank=True,
+                help_text="Number associated with the OCSPP or OECD guideline that a study (most closely) adheres to. Guideline numbers are differentiated by the distinct number proceeding 870/890, as dictated by the EPA Health Effects Test Guidelines. <p>The guideline number should be entered in the box with both the acronym and full number. For example, “OPPTS 870.3700.”",
+                max_length=255,
+                verbose_name="Guideline number",
+            ),
         ),
         migrations.AlterField(
-            model_name='testsubstance',
-            name='source',
-            field=models.CharField(help_text='Any pertinent information regarding a substance’s origin (the corporation, organization, or facility that produced the substance) and catalog number if available. Other notable information about the test substance in general or special handling of the chemical, such as milling, can be noted in this field.', max_length=255),
+            model_name="testsubstance",
+            name="source",
+            field=models.CharField(
+                help_text="Any pertinent information regarding a substance’s origin (the corporation, organization, or facility that produced the substance) and catalog number if available. Other notable information about the test substance in general or special handling of the chemical, such as milling, can be noted in this field.",
+                max_length=255,
+            ),
         ),
         migrations.CreateModel(
-            name='DoseResponseData',
+            name="DoseResponseData",
             fields=[
-                ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('n', models.PositiveSmallIntegerField(help_text='Enter the number of animals/samples contributing to the reported result for this dose group and endpoint. Use the total number reported for a specific result rather than the number reported for the dose group.')),
-                ('response_value', models.FloatField(help_text='Enter the reported response value for the selected Dose Group. And Endpoint. Record the value as reported from the study.')),
-                ('variance', models.FloatField(help_text='Enter the reported measure of variability associated with the response value. Interpret this value using the Variance Type specified for the Endpoint.')),
-                ('statistical_significance', models.FloatField(help_text='Enter the reported measure of variability associated with the response value.', verbose_name='Statistical Significance (P Value)')),
-                ('created', models.DateTimeField(auto_now_add=True)),
-                ('last_updated', models.DateTimeField(auto_now=True)),
-                ('comparator_dose_group', models.ForeignKey(help_text='If the reported result is compared with another dose group other than vehicle', on_delete=django.db.models.deletion.CASCADE, related_name='aniv2_doseresponsedatacomparators', to='animalv2.dosegroup')),
-                ('dose_group', models.ForeignKey(help_text='Select the dose group the Dose Response Data apply to.', on_delete=django.db.models.deletion.CASCADE, related_name='aniv2_doseresponsedata', to='animalv2.dosegroup')),
-                ('endpoint', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='aniv2_doseresponsedata', to='animalv2.animalv2endpoint')),
-                ('experiment', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='aniv2_doseresponsedata', to='animalv2.experiment')),
+                (
+                    "id",
+                    models.AutoField(
+                        auto_created=True, primary_key=True, serialize=False, verbose_name="ID"
+                    ),
+                ),
+                (
+                    "n",
+                    models.PositiveSmallIntegerField(
+                        help_text="Enter the number of animals/samples contributing to the reported result for this dose group and endpoint. Use the total number reported for a specific result rather than the number reported for the dose group."
+                    ),
+                ),
+                (
+                    "response_value",
+                    models.FloatField(
+                        help_text="Enter the reported response value for the selected Dose Group. And Endpoint. Record the value as reported from the study."
+                    ),
+                ),
+                (
+                    "variance",
+                    models.FloatField(
+                        help_text="Enter the reported measure of variability associated with the response value. Interpret this value using the Variance Type specified for the Endpoint."
+                    ),
+                ),
+                (
+                    "statistical_significance",
+                    models.FloatField(
+                        help_text="Enter the reported measure of variability associated with the response value.",
+                        verbose_name="Statistical Significance (P Value)",
+                    ),
+                ),
+                ("created", models.DateTimeField(auto_now_add=True)),
+                ("last_updated", models.DateTimeField(auto_now=True)),
+                (
+                    "comparator_dose_group",
+                    models.ForeignKey(
+                        help_text="If the reported result is compared with another dose group other than vehicle",
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="aniv2_doseresponsedatacomparators",
+                        to="animalv2.dosegroup",
+                    ),
+                ),
+                (
+                    "dose_group",
+                    models.ForeignKey(
+                        help_text="Select the dose group the Dose Response Data apply to.",
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="aniv2_doseresponsedata",
+                        to="animalv2.dosegroup",
+                    ),
+                ),
+                (
+                    "endpoint",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="aniv2_doseresponsedata",
+                        to="animalv2.animalv2endpoint",
+                    ),
+                ),
+                (
+                    "experiment",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="aniv2_doseresponsedata",
+                        to="animalv2.experiment",
+                    ),
+                ),
             ],
             options={
-                'ordering': ('id',),
+                "ordering": ("id",),
             },
         ),
     ]
