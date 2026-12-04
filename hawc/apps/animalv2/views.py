@@ -315,3 +315,9 @@ class StatisticalAnalysisViewSet(ExperimentChildViewSet):
     model = models.StatisticalAnalysis
     form_class = forms.StatisticalAnalysisForm
     detail_fragment = "animalv2/fragments/statisticalanalysis_row.html"
+
+
+class DoseResponseDataViewSet(ExperimentChildViewSet):
+    model = models.DoseResponseData
+    form_class = forms.DoseResponseDataForm
+    detail_fragment = "animalv2/fragments/doseresponsedata_row.html"

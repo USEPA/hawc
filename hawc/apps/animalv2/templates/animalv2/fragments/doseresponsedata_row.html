@@ -1,0 +1,7 @@
+<tr hx-target="this" hx-swap="outerHTML" class="animalv2-obj-row {{action}} doseresponsedata-{{object.pk}}">
+  <td>{{object.endpoint.name}} / {{object.endpoint.system}} / {{object.endpoint.organ}}</td>
+  <td>{{object.n}}</td>
+  <td>{{object.response_value}}</td>
+  {% include "common/fragments/_object_row.html" with app="animalv2" model="doseresponsedata" %}
+</tr>
+{% include "common/fragments/_create_row.html" with model="doseresponsedata" %}

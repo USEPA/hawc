@@ -1172,6 +1172,66 @@ class StatisticalAnalysis(models.Model):
         return self
 
 
+class DoseResponseData(models.Model):
+    objects = managers.DoseResponseDataManager()
+
+    experiment = models.ForeignKey(
+        Experiment, on_delete=models.CASCADE, related_name="aniv2_doseresponsedata"
+    )
+
+    endpoint = models.ForeignKey(
+        AnimalV2Endpoint, on_delete=models.CASCADE, related_name="aniv2_doseresponsedata"
+    )
+
+    dose_group = models.ForeignKey(
+        DoseGroup,
+        on_delete=models.CASCADE,
+        related_name="aniv2_doseresponsedata",
+        help_text="Select the dose group the Dose Response Data apply to.",
+    )
+
+    n = models.PositiveSmallIntegerField(
+        help_text="Enter the number of animals/samples contributing to the reported result for this dose group and endpoint. Use the total number reported for a specific result rather than the number reported for the dose group."
+    )
+
+    response_value = models.FloatField(
+        help_text="Enter the reported response value for the selected Dose Group. And Endpoint. Record the value as reported from the study."
+    )
+
+    variance = models.FloatField(
+        help_text="Enter the reported measure of variability associated with the response value. Interpret this value using the Variance Type specified for the Endpoint."
+    )
+
+    statistical_significance = models.FloatField(
+        verbose_name="Statistical Significance (P Value)",
+        help_text="Enter the reported measure of variability associated with the response value.",
+    )
+
+    comparator_dose_group = models.ForeignKey(
+        DoseGroup,
+        on_delete=models.CASCADE,
+        related_name="aniv2_doseresponsedatacomparators",
+        help_text="If the reported result is compared with another dose group other than vehicle",
+    )
+
+    created = models.DateTimeField(auto_now_add=True)
+    last_updated = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ("id",)
+
+    def get_assessment(self):
+        return self.experiment.get_assessment()
+
+    def get_study(self):
+        return self.experiment.get_study()
+
+    def clone(self):
+        self.id = None
+        self.save()
+        return self
+
+
 reversion.register(Experiment)
 reversion.register(TestSubstance)
 reversion.register(Guideline)
@@ -1181,3 +1241,5 @@ reversion.register(Treatment)
 reversion.register(DoseGroup)
 reversion.register(DosePreparation)
 reversion.register(AnimalV2Endpoint)
+reversion.register(StatisticalAnalysis)
+reversion.register(DoseResponseData)

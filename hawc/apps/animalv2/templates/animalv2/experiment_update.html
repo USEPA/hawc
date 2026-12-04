@@ -173,6 +173,24 @@
     </div>
   </div>
 
+  <div class="card my-4 mx-2">
+    <div class="card-body">
+      {% url 'animalv2:doseresponsedata-htmx' object.pk 'create' as doseresponsedata_create %}
+      {% include "common/fragments/_create_card.html" with title="Dose Response Data" hx_get=doseresponsedata_create hx_target=".doseresponsedata-edit-row.create-row" model="doseresponsedata" btn_text="Add Row" %}
+      <table class="table table-sm table-striped-invert">
+        {% bs4_colgroup '30,30,30,10' %}
+        {% bs4_thead 'Endpoint,N,Value,Edit' %}
+        <tbody id="doseresponsedata-tbody">
+          {% for object in object.aniv2_doseresponsedata.all %}
+            {% include "animalv2/fragments/doseresponsedata_row.html" %}
+          {% endfor %}
+          {% include "common/fragments/_create_one.html" with text='No dose response data to display. Click "Add Row" to create one.' %}
+          {% include "common/fragments/_create_row.html" with model="doseresponsedata" first=True %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
 
   <div class="well text-center">
     <a class="btn btn-light my-3" href="{{object.get_absolute_url}}" id="animalv2-page-cancel"><i class="fa fa-fw fa-times"></i>Cancel</a>

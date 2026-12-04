@@ -333,3 +333,42 @@ class StatisticalAnalysisForm(forms.ModelForm):
         helper.form_tag = False
 
         return helper
+
+
+class DoseResponseDataForm(forms.ModelForm):
+    class Meta:
+        model = models.DoseResponseData
+        exclude = ("experiment",)
+
+    def __init__(self, *args, **kwargs):
+        experiment = kwargs.pop("parent", None)
+        prefix = f"doseresponsedata-{kwargs.get('instance').pk if 'instance' in kwargs else 'new'}"
+        super().__init__(*args, prefix=prefix, **kwargs)
+        if experiment:
+            self.instance.experiment = experiment
+
+        self.fields["endpoint"].queryset = self.instance.experiment.aniv2_endpoints.all()
+        self.fields["dose_group"].queryset = self.instance.experiment.aniv2_dosegroups.all()
+        self.fields[
+            "comparator_dose_group"
+        ].queryset = self.instance.experiment.aniv2_dosegroups.all()
+
+    def clean(self):
+        data = super().clean()
+
+        dose_group = data["dose_group"]
+        comparator_dose_group = data["comparator_dose_group"]
+        if (
+            dose_group.id == comparator_dose_group.id
+        ):  # etc. etc. -- spec says "eligible values = dose groups associated  with the same experiment and eligible for use as a comparator AND NOT =Dose Group ID AND NOT = Vehicle"...some of this maybe we can prefill the UI with legal values and/or do some client-side validation and/or catch it here...
+            msg = "Dose Group and Comparator Dose Group cannot be identical"
+            self.add_error("comparator_dose_group", msg)
+
+        return data
+
+    @property
+    def helper(self):
+        helper = BaseFormHelper(self)
+        helper.form_tag = False
+
+        return helper
