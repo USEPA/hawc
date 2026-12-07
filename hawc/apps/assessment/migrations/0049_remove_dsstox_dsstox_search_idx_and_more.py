@@ -16,7 +16,7 @@ def backfill_dsstox_fields(apps, schema_editor):
 
 class Migration(migrations.Migration):
     dependencies = [
-        ("assessment", "0047_alter_labeleditem_options"),
+        ("assessment", "0048_delete_job"),
     ]
 
     operations = [
