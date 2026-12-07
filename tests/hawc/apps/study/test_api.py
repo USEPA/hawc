@@ -317,4 +317,3 @@ class TestStudyViewSet:
         assert client.login(username="pm@hawcproject.org", password="pw") is True
         response = client.get(url, {"query": {"test"}})
         assert response.status_code == 403
-

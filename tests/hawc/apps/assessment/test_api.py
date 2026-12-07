@@ -311,7 +311,6 @@ class TestAssessmentViewSet:
         assert response.status_code == 200
         assert [obj["id"] for obj in response.json()] == expected_ids
 
-
     def test_chemical_permissions(self):
         url = reverse("assessment:api:assessment-chemical-search")
 

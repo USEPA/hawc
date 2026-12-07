@@ -288,7 +288,12 @@ class DSSXToxAdmin(admin.ModelAdmin):
         )
 
     def linked_epiv2_name(self, obj):
-        return format_html("<li>{} in <a href='{}'>Design {}</a></li>", obj.name, obj.design.get_absolute_url(), obj.design_id)
+        return format_html(
+            "<li>{} in <a href='{}'>Design {}</a></li>",
+            obj.name,
+            obj.design.get_absolute_url(),
+            obj.design_id,
+        )
 
     @admin.display(description="Assessments")
     def get_assessments(self, obj):
