@@ -29,14 +29,12 @@ class DSSToxSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 f"Invalid DTXSID: {validated_data['dtxsid']}"
             ) from exc
-        obj = models.DSSTox(
+        return models.DSSTox.objects.create(
             dtxsid=substance.dtxsid,
             content=substance.content,
-            casrn=substance.casrn,
-            preferred_name=substance.preferred_name,
+            casrn=validated_data.get("casrn") or substance.content.get("casrn"),
+            preferred_name=validated_data.get("preferred_name") or substance.content.get("preferredName"),
         )
-        obj.save()
-        return obj
 
 
 class AssessmentSerializer(serializers.ModelSerializer):
