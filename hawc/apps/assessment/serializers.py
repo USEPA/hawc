@@ -20,6 +20,7 @@ class DSSToxSerializer(serializers.ModelSerializer):
         model = models.DSSTox
         fields = "__all__"
         read_only_fields = ["content"]
+        validators = []
 
     def create(self, validated_data):
         try:
@@ -28,7 +29,14 @@ class DSSToxSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError(
                 f"Invalid DTXSID: {validated_data['dtxsid']}"
             ) from exc
-        return models.DSSTox.objects.create(dtxsid=substance.dtxsid, content=substance.content)
+        obj = models.DSSTox(
+            dtxsid=substance.dtxsid,
+            content=substance.content,
+            casrn=substance.content.get("casrn"),
+            preferred_name=substance.content.get("preferredName"),
+        )
+        obj.save()
+        return obj
 
 
 class AssessmentSerializer(serializers.ModelSerializer):

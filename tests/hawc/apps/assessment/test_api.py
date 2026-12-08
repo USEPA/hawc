@@ -143,7 +143,9 @@ class TestDssToxViewSet:
         url = reverse("assessment:api:dsstox-list")
         resp = client.post(url, data, format="json")
         assert resp.status_code == 400
-        assert resp.json() == ["Invalid DTXSID: dtxsid0000000000"]
+        assert resp.json() == {
+            "dtxsid": ["Enter a valid DTXSID in the format DTXSID followed by at least 7 digits."]
+        }
 
 
 @pytest.mark.django_db
