@@ -33,7 +33,8 @@ class DSSToxSerializer(serializers.ModelSerializer):
             dtxsid=substance.dtxsid,
             content=substance.content,
             casrn=validated_data.get("casrn") or substance.content.get("casrn"),
-            preferred_name=validated_data.get("preferred_name") or substance.content.get("preferredName"),
+            preferred_name=validated_data.get("preferred_name")
+            or substance.content.get("preferredName"),
         )
 
 
