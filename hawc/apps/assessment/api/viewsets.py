@@ -589,6 +589,11 @@ class DssToxViewSet(mixins.CreateModelMixin, mixins.RetrieveModelMixin, viewsets
     def get_queryset(self):
         return self.model.objects.all()
 
+    def get_serializer(self, *args, **kwargs):
+        if self.action == "create":
+            kwargs["partial"] = True
+        return super().get_serializer(*args, **kwargs)
+
 
 class StrainViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
     model = models.Strain

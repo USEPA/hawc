@@ -21,7 +21,7 @@ class DssToxTabs extends Component {
                 <Tabs>
                     <TabList>
                         {objects.map((object, key) => (
-                            <Tab key={key}>{object.data.content.preferredName}</Tab>
+                            <Tab key={key}>{object.data.preferred_name}</Tab>
                         ))}
                     </TabList>
                     {objects.map((object, key) => (

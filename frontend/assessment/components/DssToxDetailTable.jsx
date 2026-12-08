@@ -26,7 +26,7 @@ class DssToxDetailTable extends Component {
                                     </a>
                                 </td>
                                 <th>Common name</th>
-                                <td>{data.content.preferredName}</td>
+                                <td>{data.preferred_name}</td>
                             </tr>
                             <tr>
                                 <th>DTXSID</th>
@@ -36,7 +36,7 @@ class DssToxDetailTable extends Component {
                             </tr>
                             <tr>
                                 <th>CASRN</th>
-                                <td>{data.content.casrn}</td>
+                                <td>{data.casrn}</td>
                             </tr>
                             <tr>
                                 <th>SMILES</th>
