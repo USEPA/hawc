@@ -15,7 +15,7 @@ class DssTox {
 
     verbose_link() {
         // should be the same as hawc.apps.assessment.DSSTox.verbose_link
-        return `<a href=${this.data.dashboard_url}>${this.data.dtxsid}</a>: ${this.data.content.preferredName} (CASRN ${this.data.content.casrn})`;
+        return `<a href=${this.data.dashboard_url}>${this.data.dtxsid}</a>: ${this.data.preferred_name} (CASRN ${this.data.casrn})`;
     }
 }
 
