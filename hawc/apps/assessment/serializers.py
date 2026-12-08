@@ -32,8 +32,8 @@ class DSSToxSerializer(serializers.ModelSerializer):
         obj = models.DSSTox(
             dtxsid=substance.dtxsid,
             content=substance.content,
-            casrn=substance.content.get("casrn"),
-            preferred_name=substance.content.get("preferredName"),
+            casrn=substance.casrn,
+            preferred_name=substance.preferred_name,
         )
         obj.save()
         return obj
